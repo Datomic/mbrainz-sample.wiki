@@ -1,5 +1,3 @@
-## Schema
-
 The
 [mbrainz-sample schema](//github.com/Datomic/mbrainz-sample/tree/master/schema.edn)
 is an adaptation of a subset of the full
@@ -12,7 +10,7 @@ assumptions and combined some entities.  In particular:
 * We de-normalize to use :db.cardinality/many where appropriate
 * We renamed [Release group](http://musicbrainz.org/doc/Release_Group) to "abstractRelease"
 
-### Abstract Release vs. Release vs. Medium
+## Abstract Release vs. Release vs. Medium
 
 (Adapted from the MusicBrainz [schema docs](http://musicbrainz.org/doc/MusicBrainz_Database/Schema))
 
@@ -30,13 +28,13 @@ CDs, tapes, cartriges, piano rolls).  One medium will have several
 tracks, and the total tracks across all media represent the track list
 of the release.
 
-### Relationship Diagram
+## Relationship Diagram
 
 ![Mbrainz Relationships](//github.com/Datomic/mbrainz-sample/raw/master/relationships.png)
 
-### Entities
+## Entities
 
-#### abstractRelease
+### abstractRelease
 
 <table>
   <thead>
@@ -86,7 +84,7 @@ of the release.
   </tbody>
 </table>
 
-#### artist
+### artist
 
 <table>
   <thead>
@@ -175,7 +173,7 @@ of the release.
   </tbody>
 </table>
 
-#### country
+### country
 
 <table>
   <thead>
@@ -197,7 +195,7 @@ of the release.
   </tbody>
 </table>
 
-#### label
+### label
 
 <table>
   <thead>
@@ -279,7 +277,7 @@ of the release.
   </tbody>
 </table>
 
-#### language
+### language
 
 <table>
   <thead>
@@ -301,7 +299,7 @@ of the release.
   </tbody>
 </table>
 
-#### medium
+### medium
 
 <table>
   <thead>
@@ -380,7 +378,7 @@ of the release.
   </tbody>
 </table>
 
-#### release
+### release
 
 <table>
   <thead>
@@ -487,7 +485,7 @@ of the release.
   </tbody>
 </table>
 
-#### script
+### script
 
 <table>
   <thead>
@@ -509,7 +507,7 @@ of the release.
   </tbody>
 </table>
 
-#### track
+### track
 
 <table>
   <thead>
