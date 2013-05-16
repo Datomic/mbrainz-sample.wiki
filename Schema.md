@@ -30,7 +30,7 @@ of the release.
 
 ### Relationship Diagram
 
-![mbrainz schema](relationships.png)
+![mbrainz schema](//github.com/Datomic/mbrainz-sample/relationships.png)
 
 ### Entities
 
