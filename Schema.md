@@ -1,6 +1,8 @@
 ## Schema
 
-This schema is an adaptation of a subset of the full
+The
+[mbrainz-sample schema](//github.com/Datomic/mbrainz-sample/tree/master/schema.edn)
+is an adaptation of a subset of the full
 [MusicBrainz schema](http://musicbrainz.org/doc/MusicBrainz_Database/Schema).
 We didn't include some entities, and we made some simplifying
 assumptions and combined some entities.  In particular:
