@@ -34,8 +34,9 @@ of the release.
 
 ### Entities
 
+#### abstractRelease
+
 <table>
-  <caption>abstractRelease</caption>
   <thead>
     <tr>
       <th>attribute</th>
@@ -83,8 +84,9 @@ of the release.
   </tbody>
 </table>
 
+#### artist
+
 <table>
-  <caption>artist</caption>
   <thead>
     <tr>
       <th>attribute</th>
@@ -171,8 +173,9 @@ of the release.
   </tbody>
 </table>
 
+#### country
+
 <table>
-  <caption>country</caption>
   <thead>
     <tr>
       <th>attribute</th>
@@ -192,8 +195,9 @@ of the release.
   </tbody>
 </table>
 
+#### label
+
 <table>
-  <caption>label</caption>
   <thead>
     <tr>
       <th>attribute</th>
@@ -273,8 +277,9 @@ of the release.
   </tbody>
 </table>
 
+#### language
+
 <table>
-  <caption>language</caption>
   <thead>
     <tr>
       <th>attribute</th>
@@ -294,8 +299,9 @@ of the release.
   </tbody>
 </table>
 
+#### medium
+
 <table>
-  <caption>medium</caption>
   <thead>
     <tr>
       <th>attribute</th>
@@ -372,8 +378,9 @@ of the release.
   </tbody>
 </table>
 
+#### release
+
 <table>
-  <caption>release</caption>
   <thead>
     <tr>
       <th>attribute</th>
@@ -478,8 +485,9 @@ of the release.
   </tbody>
 </table>
 
+#### script
+
 <table>
-  <caption>script</caption>
   <thead>
     <tr>
       <th>attribute</th>
@@ -499,8 +507,9 @@ of the release.
   </tbody>
 </table>
 
+#### track
+
 <table>
-  <caption>track</caption>
   <thead>
     <tr>
       <th>attribute</th>
