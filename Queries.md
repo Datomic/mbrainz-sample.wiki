@@ -2,7 +2,7 @@
 
 Some of the queries below use a rule set (supplied to query as \`%\`).
 The rules contain basic lookups, joins, and a graph-walking rule for
-finding the collaboration network of an artist to a depth of 3.  You
+finding the collaboration network of an artist to a depth of 4.  You
 could increase the depth by adding more rules according to the
 recursive pattern.  For an example of generating such a graph-walk
 ruleset programmatically, see
@@ -127,7 +127,7 @@ These rules are as follows:
 
 ## Queries
 
-The Query API is invokes as follows in
+You can query the database from
 [Java](http://docs.datomic.com/javadoc/datomic/Peer.html#q(java.lang.Object,%20java.lang.Object...\)
 ):
 
@@ -146,7 +146,7 @@ String query =
 q(query, db, rules, "Lupe Fiasco");
 ```
 
-and from [Clojure](http://docs.datomic.com/clojure/index.html#datomic.api/q):
+or from [Clojure](http://docs.datomic.com/clojure/index.html#datomic.api/q):
 
 ```clojure
 (require '[datomic.api :as d])
