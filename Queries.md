@@ -152,7 +152,7 @@ Sample of 10 results:
 ```
 
 Neat, all posthumous releases in this sample.  I wonder which of
-his albums were released after his death.
+his albums were released before his death.
 
 ### Where Clauses
 
@@ -172,7 +172,7 @@ and they allow us to specify or query for these various aspects of
 our stored datoms.
 
 However, Datomic also allows us to execute arbitrary code as part of
-our queries.  To figure out which albums were released after John
+our queries.  To figure out which albums were released before John
 Lennon's death, we can use a Java method or Clojure function.
 
 Query:
@@ -188,7 +188,7 @@ Query:
  [?r :release/media ?m]
  [?r :release/name  ?album]
  [?r :release/year  ?year]
- [(> ?year 1980)]]
+ [(<= ?year 1980)]]
 ```
 
 Data Sources:
@@ -199,20 +199,20 @@ Data Sources:
 Sample of 10 results:
 
 ```clojure
- ["Whatever Gets You Thru the Night" "Shaved Fish" 2007]
- ["Bring on the Lucie (Freda People)" "The Complete Lost Lennon Tapes, Volume 9" 1997]
- ["Power to the People" "John Lennon" 2009]
- ["Happy X-Mas (War Is Over)" "Rock Christmas, Volume 5" 1996]
- ["Aisumasen (I'm Sorry)" "The Complete Lost Lennon Tapes, Volume 22" 1998]
- ["How?" "Lennon" 1990]
- ["A Hard Day's Night" "Hey Jude / Yesterday" 2000]
- ["Real Life" "The Complete Lost Lennon Tapes, Volume 15" 1998]
- ["Oh Yoko! - Acoustic Demo (Mid 1969)" "Imagine: All the Outtakes" 1994]
- ["Instant Karma! (We All Shine on)" "The Very Best of Legends" 2005]
+ ["John & Yoko" "Unfinished Music No. 3: Wedding Album" 1969]
+ ["Radio Play" "Unfinished Music No. 2: Life With the Lions" 1969]
+ ["New York City" "Some Time in New York City" 1973]
+ ["Hard Times Are Over" "Double Fantasy" 1980]
+ ["New York City" "Some Time in New York City" 1972]
+ ["You Can't Catch Me" "Rock 'n' Roll" 1975]
+ ["We're All Water" "Some Time in New York City" 1972]
+ ["Whatever Gets You Thru the Night" "Walls and Bridges" 1974]
+ ["It's So Hard" "Imagine" 1971]
+ ["Gimme Some Truth" "Imagine" 1971]
 ```
 
-Here we use Clojure's `>` function to filter the results to only those
-albums released after 1980.
+Here we use Clojure's `<=` function to filter the results to only those
+albums released during or before 1980.
 
 ### Rules
 
