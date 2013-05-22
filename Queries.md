@@ -60,10 +60,11 @@ Now we're ready to start the fun stuff.
 
 ## Queries
 
-Let's start with a simple query: what are the titles of all the tracks
-John Lennon played on?
+Let's start with a simple query:
 
-Here's that query in Datomic datalog:
+*Question:* what are the titles of all the tracks John Lennon played on?
+
+*Query:*
 
 ```clojure
 [:find ?title
@@ -74,12 +75,13 @@ Here's that query in Datomic datalog:
  [?t :track/name ?title]]
 ```
 
-Here are the arguments you would pass to that query:
+*Query args:*
 
-* A database value
-* The literal string "John Lennon"
+```clojure
+db, "John Lennon"
+```
 
-And here is a sample of 10 results you'd get back:
+Sample of results:
 
 ```clojure
  ["I Don't Want to Be a Soldier, I Don't Want to Die - Sax Overdub (7-4-71 NYC)"]
@@ -117,7 +119,10 @@ out how to navigate from track to album release, and figure out what
 attributes are available on each entity, you can refer to the
 [[Schema]].
 
-Query:
+*Question:* What are the titles, album names, and release years of John
+Lennon's tracks?
+
+*Query:*
 
 ```clojure
 [:find ?title ?album ?year
@@ -132,12 +137,13 @@ Query:
  [?r :release/year  ?year]]
 ```
 
-Query args:
+*Query args:*
 
-* A database value
-* The literal string "John Lennon"
+```clojure
+db, "John Lennon"
+```
 
-Sample of 10 results:
+*Sample results:*
 
 ```clojure
  ["Whatever Gets You Thru the Night" "Shaved Fish" 2007]
@@ -173,10 +179,13 @@ and they allow us to specify or query for these various aspects of
 our stored datoms.
 
 However, Datomic also allows us to execute arbitrary code as part of
-our queries.  To figure out which albums were released before John
+our queries.  To figure out which tracks were released before John
 Lennon's death, we can use a Java method or Clojure function.
 
-Query:
+*Question:* What are the titles, album names, and release years of the
+John Lennon tracks released before or during 1980?
+
+*Query:*
 
 ```clojure
 [:find ?title ?album ?year
@@ -192,12 +201,13 @@ Query:
  [(<= ?year 1980)]]
 ```
 
-Query args:
+*Query args:*
 
-* A database value
-* The literal string "John Lennon"
+```clojure
+db, "John Lennon"
+```
 
-Sample of 10 results:
+*Sample results:*
 
 ```clojure
  ["John & Yoko" "Unfinished Music No. 3: Wedding Album" 1969]
@@ -221,7 +231,9 @@ To reuse query logic across many queries, you can create and use rules
 like the following:
 
 ```clojure
-[[(track-release ?t ?r)
+[;; Given ?t bound to track entity-ids, binds ?r to the corresponding
+ ;; set of album release entity-ids
+ [(track-release ?t ?r)
   [?m :medium/tracks ?t]
   [?r :release/media ?m]]]
 ```
@@ -230,6 +242,11 @@ This rule is called `track-release`, and as defined in the first
 clause when given a bound set of track eids `?t`, will bind `?r` to
 the eids of the releases on which the tracks appear.  So we can
 re-write the John Lennon's albums query above as:
+
+*Question:* What are the titles, album names, and release years of John
+Lennon's tracks?
+
+*Query:*
 
 ```clojure
 [:find ?title ?album ?year
@@ -243,40 +260,99 @@ re-write the John Lennon's albums query above as:
  [?r :release/year  ?year]]
 ```
 
-Query args:
+*Query args:*
 
-* A database value
-* The rule set above
-* The literal string "John Lennon"
+```clojure
+db, rules, "John Lennon"
+```
+
+*Sample results:*
+
+```clojure
+ ["Whatever Gets You Thru the Night" "Shaved Fish" 2007]
+ ["Bring on the Lucie (Freda People)" "The Complete Lost Lennon Tapes, Volume 9" 1997]
+ ["Happy X-Mas (War Is Over)" "Rock Christmas, Volume 5" 1996]
+ ["Power to the People" "John Lennon" 2009]
+ ["Aisumasen (I'm Sorry)" "The Complete Lost Lennon Tapes, Volume 22" 1998]
+ ["How?" "Lennon" 1990]
+ ["A Hard Day's Night" "Hey Jude / Yesterday" 2000]
+ ["Real Life" "The Complete Lost Lennon Tapes, Volume 15" 1998]
+ ["Instant Karma! (We All Shine on)" "The Very Best of Legends" 2005]
+ ["Oh Yoko! - Acoustic Demo (Mid 1969)" "Imagine: All the Outtakes" 1994]
+```
+
+Notice the results are the same as the rule-less version above.
 
 The rule set goes in as `%`, and when you supply it, you can invoke
 the rules by name.  It is idiomatic to use round brackets for rule
 invocations, and square brackets for other clauses.
 
-For the queries that follow, when `%` is specified, it refers to the
-set of rules in [Appendix 1][rules] on this page.
+For the queries that follow, when `rules` is specified as a query arg,
+it refers to the set of example rules in [Appendix 1][rules] below.
+
+That reminds me, do I have the full collection of the Beatles' albums?
+
+*Question:* What is the full set of Beatles albums?
+
+*Query:*
+
+```clojure
+[:find ?artist ?rname ?type
+ :in $ ?aname
+ :where
+ [?a :artist/name ?aname]
+ [?ar :abstractRelease/artists ?a]
+ [?ar :abstractRelease/name ?rname]
+ [?ar :abstractRelease/artistCredit ?artist]
+ [?ar :abstractRelease/type ?type-e]
+ [?type-e :db/ident ?type]]
+```
+
+*Query args:*
+
+```clojure
+db, "The Beatles"
+```
+
+*Sample results*:
+
+```clojure
+ ["The Beatles" "Michelle" :release.type/album]
+ ["The Beatles" "Another Sessions... Plus" :release.type/other]
+ ["The Beatles" "Documents, Volume 2" :release.type/other]
+ ["The Beatles" "West Coast Invasion" :release.type/other]
+ ["The Beatles" "Past Masters, Volume Two" :release.type/album]
+ ["The Beatles" "Golden Best 20, Volume 1" :release.type/album]
+ ["The Beatles" "Interview Picture Disc, Volume 2" :release.type/other]
+ ["The Beatles" "And I Love Her" :release.type/single]
+ ["The Beatles" "Sgt. Pepper’s Lonely Hearts Club Band / With a Little Help From My Friends" :release.type/single]
+ ["The Beatles" "Ultra Rare Trax, Volume 7" :release.type/other]
+```
 
 ### Fulltext
 
 Let's find all of the tracks with the word "zombie" in the title!
 
-Query:
+*Question:* What are the titles, artists, album names, and release
+ years of all tracks having the word "zombie" in their titles?
+
+*Query:*
 
 ```clojure
 [:find ?title ?artist ?album ?year
  :in $ % ?search
  :where
  (track-search ?search ?track)
- (track-info ?t ?title ?artist ?album ?year)]
+ (track-info ?track ?title ?artist ?album ?year)]
 ```
 
-Query args:
+*Query args:*
 
-* A database value
-* The [ruleset][rules]
-* The our literal search string "zombie"
+```clojure
+db, rules, "zombie"
+```
 
-Sample of 10 results:
+*Sample results:*
 
 ```clojure
  ["Was a Zombie" "Twisted in Graves" "Deepsix vs. Twisted in Graves" 2007]
@@ -291,121 +367,227 @@ Sample of 10 results:
  ["Sex Zombie" "Red Aunts" "Drag" 1993]
 ```
 
-### Data lookup
+### Graph walk
+
+Using Datomic joins and rules, we can do graph walks to determine who
+collaborated with whom.  We can also pass in data literals of various
+shapes, as described in the "Bindings" section of the
+[query docs](http://docs.datomic.com/query.html).
+
+*Question:* Who collborated with one of the Beatles?
+
+*Query:*
 
 ```clojure
-[:find ?artist ?rname ?type
- :in $ ?aname
- :where
- [?a :artist/name ?aname]
- [?ar :abstractRelease/artists ?a]
- [?ar :abstractRelease/name ?rname]
- [?ar :abstractRelease/artistCredit ?artist]
- [?ar :abstractRelease/type ?type-e]
- [?type-e :db/ident ?type]]
-```
-
-The following query returns the names of artists who directly
-collaborated with an artist having the given name.
-
-```clojure
-[:find ?aname2
- :in $ % ?aname
+[:find ?aname ?aname2
+ :in $ % [?aname ...]
  :where (collab ?aname ?aname2)]
 ```
 
-#### Graph walk
+*Query args:*
 
-The following query walks the collaboration network of an artist with
-the given name to a depth of 3.
+```clojure
+db, rules, ["John Lennon" "Paul McCartney" "George Harrison" "Ringo Starr"]))
+```
+
+*Sample results:*
+
+```clojure
+ ["George Harrison" "Richie Havens"]
+ ["John Lennon" "Yoko Ono"]
+ ["George Harrison" "Tracy Chapman"]
+ ["John Lennon" "Elephant's Memory"]
+ ["George Harrison" "The Clancy Brothers"]
+ ["George Harrison" "Kris Kristofferson"]
+ ["John Lennon" "Elton John"]
+ ["Ringo Starr" "Quincy Jones"]
+ ["George Harrison" "Chrissie Hynde"]
+ ["George Harrison" "Ron Wood"]
+```
+
+What about collaborators of collaborators?  Let's find Paul
+McCartney's collaboration network to a depth of 2.
+
+*Question:* Who either directly collaborated with Paul McCartney, or
+ collaborated with one of his collaborators?
+
+*Query:*
 
 ```clojure
 [:find ?aname2
- :in $ % ?aname1
- :where (collab-net-3 '?aname1 '?aname2)]
-```
-
-#### Aggregation
-
-Aggregation queries to help you play "my favorite artist is better
-than yours" with objective data:
-
-```clojure
-[:find (count ?tracks)
- :in $ ?aname
- :where
- [?a :artist/name ?aname]
- [?tracks :track/artists ?a]]
-```
-
-```clojure
-[:find (count ?albums)
- :in $ ?aname
- :where
- [?a :artist/name ?aname]
- [?albums :abstractRelease/artists ?a]]
-```
-
-```clojure
-[:find (count ?collaborators)
  :in $ % ?aname
+ :where (collab-net-2 ?aname ?aname2)]
+```
+
+*Query args:*
+
+```clojure
+db, rules, "Paul McCartney"
+```
+
+*Sample results:*
+
+```clojure
+ ["Andy Fairweather-Low"]
+ ["Peter Tosh"]
+ ["The Powerhouse"]
+ ["The Blockheads"]
+ ["The Count Basie Orchestra"]
+ ["Faheem Mazhar"]
+ ["Rod Stewart"]
+ ["Lee Ritenour"]
+ ["Smokey Robinson"]
+ ["Savage Garden"]
+```
+
+We used graph-walk rules to find the network above, but we could just
+as easily chain queries together, passing the results of one query
+into another query.
+
+*Question:* Who either directly collaborated with Paul McCartney, or
+collaborated with one of his collaborators?
+
+*Query:*
+
+```clojure
+[:find ?aname2
+ :in $ % [[?aname]]
+ :where (collab ?aname ?aname2)]
+```
+
+*Query args:*
+
+First time:
+
+```clojure
+db, rules, [["Paul McCartney"]]
+```
+
+Second time:
+
+```clojure
+db, rules, resultsOfFirstQuery
+```
+
+*Sample Results:*
+
+First time:
+
+```clojure
+ ["Wings"]
+ ["The Christians"]
+ ["Tony Bennett"]
+ ["Joe Cocker"]
+ ["Lulu"]
+ ["Gerry Marsden"]
+ ["George Martin"]
+ ["Stock Aitken Waterman"]
+ ["George Benson"]
+ ["Denny Laine"]
+```
+
+Second time:
+
+```clojure
+ ["Andy Fairweather-Low"]
+ ["Peter Tosh"]
+ ["The Powerhouse"]
+ ["The Count Basie Orchestra"]
+ ["Faheem Mazhar"]
+ ["Rod Stewart"]
+ ["Lee Ritenour"]
+ ["Smokey Robinson"]
+ ["Savage Garden"]
+ ["Joe Lovano"]
+```
+
+### Aggregation
+
+Let's play Battle of the Bands.  We can specify an attribute on which
+to compare two or more artists, and use aggregation to see who's has
+the most.  Now you can settle those bar room debates with data!
+
+*Question:* Who has more albums, Jay-Z or Beyoncé?
+
+*Query:*
+
+```clojure
+[:find ?aname (count ?e)
+ :with ?a
+ :in $ ?criterion [?aname ...]
  :where
- (collab ?aname ?collaborators)]
+ [?a :artist/name ?aname]
+ [?e ?criterion ?a]]
 ```
 
-And a few by label.
+*Query args:*
 
 ```clojure
-[:find (count ?releases)
- :in $ ?lname
- :where [?l :label/name ?lname]
- [?releases :release/label ?l]]
+db, :abstractRelease/artists, ["Jay-Z", "Beyoncé Knowles"]
 ```
+
+*Result:*
 
 ```clojure
-[:find (count ?artists)
- :in $ ?lname
- :where [?l :label/name ?lname]
- [?r :release/label ?l]
- [?r :release/artists ?artists]]
+[["Beyoncé Knowles" 44] ["Jay-Z" 78]]
 ```
 
-### Who collaborated with one of the Beatles?
+You could do the same thing with `:track/artists` as the criterion to
+see who has more tracks.
+
+*Sample results:*
 
 ```clojure
-(time (d/q '[:find ?aname ?aname2
-             :in $ % [?aname ...]
-             :where (collab ?aname ?aname2)]
-           db rules ["John Lennon" "Paul McCartney" "Ringo Starr" "George Harrison"]))
+ ["Big Sean" "You"]
+ ["Karaoke" "My Way"]
+ ["The Slags" "Water"]
+ ["Special Patrol" "I Don't Mind"]
+ ["Phillip Boa and the Voodooclub" "Fire"]
+ ["Day of the Sword" "After the Fire"]
+ ["DJ Resist" "Sunrise"]
+ ["The California Aggie Marching Band-uh!" "You Better You Bet"]
+ ["Amazing Journey" "I'm Free"]
+ ["Rainbow Brite" "Jingle Bells"]
 ```
 
-### Who covered Kiss?
+### Who Covered The Who?
+
+*Question:* Which artists have songs that might be covers of The Who
+ (or vice versa)?
+
+*Query:*
 
 ```clojure
-;; which artists have songs that might be covers of the supplied artist (or vice versa)?
-(time (count (d/q '[:find ?aname ?tname
-                    :in $ ?artist-name
-                    :where
-                    [?a :artist/name ?artist-name]
-                    [?t :track/artists ?a]
-                    [?t :track/name ?tname]
-                    [(!= "Outro" ?tname)]
-                    [(!= "Intro" ?tname)]
-                    [?t2 :track/name ?tname]
-                    [?t2 :track/artists ?a2]
-                    [(!= ?a2 ?a)]
-                    [?a2 :artist/name ?aname]]
-                  db "Kiss")))
+[:find ?aname ?tname
+ :in $ ?artist-name
+ :where
+ [?a :artist/name ?artist-name]
+ [?t :track/artists ?a]
+ [?t :track/name ?tname]
+ [(!= "Outro" ?tname)]
+ [(!= "[outro]" ?tname)]
+ [(!= "Intro" ?tname)]
+ [(!= "[intro]" ?tname)]
+ [?t2 :track/name ?tname]
+ [?t2 :track/artists ?a2]
+ [(!= ?a2 ?a)]
+ [?a2 :artist/name ?aname]]
 ```
 
-## Appendix 1: The Rules
+*Query args:*
+
+```clojure
+db, "The Who"
+```
+
+## Appendix 1: Example Rules
 
 [rules]: #appendix-1
 
 Some of the queries above use a rule set (supplied to query as `%`).
-The rules contain basic lookups, joins, and a graph-walking rule for
-finding the collaboration network of an artist to a depth of 4.  You
-could increase the depth by adding more rules according to the
+The example rules contain basic lookups, joins, and a graph-walking
+rule for finding the collaboration network of an artist to a depth of 4.
+You could increase the depth by adding more rules according to the
 recursive pattern.  For an example of generating such a graph-walk
 ruleset programmatically, see
 [rules.clj](//github.com/Datomic/mbrainz-sample/blob/master/src/datomic/samples/mbrainz/rules.clj)
@@ -413,14 +595,19 @@ ruleset programmatically, see
 These rules are as follows:
 
 ```clojure
-[;; Supply track entity-ids as ?t, and the other parameters will be
+[;; Given ?t bound to track entity-ids, binds ?r to the corresponding
+ ;; set of album release entity-ids
+ [(track-release ?t ?r)
+  [?m :medium/tracks ?t]
+  [?r :release/media ?m]]
+
+ ;; Supply track entity-ids as ?t, and the other parameters will be
  ;; bound to the corresponding information about the tracks
  [(track-info ?t ?track-name ?artist-name ?album ?year)
   [?t :track/name    ?track-name]
   [?t :track/artists ?a]
   [?a :artist/name   ?artist-name]
-  [?m :medium/tracks ?t]
-  [?r :release/media ?m]
+  (track-release ?t ?r)
   [?r :release/name  ?album]
   [?r :release/year  ?year]]
 
