@@ -62,9 +62,9 @@ Now we're ready to start the fun stuff.
 
 Let's start with a simple query:
 
-*Question:* what are the titles of all the tracks John Lennon played on?
+_Question:_ what are the titles of all the tracks John Lennon played on?
 
-*Query:*
+_Query:_
 
 ```clojure
 [:find ?title
@@ -75,13 +75,13 @@ Let's start with a simple query:
  [?t :track/name ?title]]
 ```
 
-*Query args:*
+_Query args:_
 
 ```clojure
 db, "John Lennon"
 ```
 
-Sample of results:
+_Sample results:_
 
 ```clojure
  ["I Don't Want to Be a Soldier, I Don't Want to Die - Sax Overdub (7-4-71 NYC)"]
@@ -119,10 +119,10 @@ out how to navigate from track to album release, and figure out what
 attributes are available on each entity, you can refer to the
 [[Schema]].
 
-*Question:* What are the titles, album names, and release years of John
+_Question:_ What are the titles, album names, and release years of John
 Lennon's tracks?
 
-*Query:*
+_Query:_
 
 ```clojure
 [:find ?title ?album ?year
@@ -137,13 +137,13 @@ Lennon's tracks?
  [?r :release/year  ?year]]
 ```
 
-*Query args:*
+_Query args:_
 
 ```clojure
 db, "John Lennon"
 ```
 
-*Sample results:*
+_Sample results:_
 
 ```clojure
  ["Whatever Gets You Thru the Night" "Shaved Fish" 2007]
@@ -182,10 +182,10 @@ However, Datomic also allows us to execute arbitrary code as part of
 our queries.  To figure out which tracks were released before John
 Lennon's death, we can use a Java method or Clojure function.
 
-*Question:* What are the titles, album names, and release years of the
+_Question:_ What are the titles, album names, and release years of the
 John Lennon tracks released before or during 1980?
 
-*Query:*
+_Query:_
 
 ```clojure
 [:find ?title ?album ?year
@@ -201,13 +201,13 @@ John Lennon tracks released before or during 1980?
  [(<= ?year 1980)]]
 ```
 
-*Query args:*
+_Query args:_
 
 ```clojure
 db, "John Lennon"
 ```
 
-*Sample results:*
+_Sample results:_
 
 ```clojure
  ["John & Yoko" "Unfinished Music No. 3: Wedding Album" 1969]
@@ -243,10 +243,10 @@ clause when given a bound set of track eids `?t`, will bind `?r` to
 the eids of the releases on which the tracks appear.  So we can
 re-write the John Lennon's albums query above as:
 
-*Question:* What are the titles, album names, and release years of John
+_Question:_ What are the titles, album names, and release years of John
 Lennon's tracks?
 
-*Query:*
+_Query:_
 
 ```clojure
 [:find ?title ?album ?year
@@ -260,13 +260,13 @@ Lennon's tracks?
  [?r :release/year  ?year]]
 ```
 
-*Query args:*
+_Query args:_
 
 ```clojure
 db, rules, "John Lennon"
 ```
 
-*Sample results:*
+_Sample results:_
 
 ```clojure
  ["Whatever Gets You Thru the Night" "Shaved Fish" 2007]
@@ -292,9 +292,9 @@ it refers to the set of example rules in [Appendix 1][rules] below.
 
 That reminds me, do I have the full collection of the Beatles' albums?
 
-*Question:* What is the full set of Beatles albums?
+_Question:_ What is the full set of Beatles albums?
 
-*Query:*
+_Query:_
 
 ```clojure
 [:find ?artist ?rname ?type
@@ -308,13 +308,13 @@ That reminds me, do I have the full collection of the Beatles' albums?
  [?type-e :db/ident ?type]]
 ```
 
-*Query args:*
+_Query args:_
 
 ```clojure
 db, "The Beatles"
 ```
 
-*Sample results*:
+_Sample results_:
 
 ```clojure
  ["The Beatles" "Michelle" :release.type/album]
@@ -333,10 +333,10 @@ db, "The Beatles"
 
 Let's find all of the tracks with the word "zombie" in the title!
 
-*Question:* What are the titles, artists, album names, and release
+_Question:_ What are the titles, artists, album names, and release
  years of all tracks having the word "zombie" in their titles?
 
-*Query:*
+_Query:_
 
 ```clojure
 [:find ?title ?artist ?album ?year
@@ -346,13 +346,13 @@ Let's find all of the tracks with the word "zombie" in the title!
  (track-info ?track ?title ?artist ?album ?year)]
 ```
 
-*Query args:*
+_Query args:_
 
 ```clojure
 db, rules, "zombie"
 ```
 
-*Sample results:*
+_Sample results:_
 
 ```clojure
  ["Was a Zombie" "Twisted in Graves" "Deepsix vs. Twisted in Graves" 2007]
@@ -374,9 +374,9 @@ collaborated with whom.  We can also pass in data literals of various
 shapes, as described in the "Bindings" section of the
 [query docs](http://docs.datomic.com/query.html).
 
-*Question:* Who collborated with one of the Beatles?
+_Question:_ Who collborated with one of the Beatles?
 
-*Query:*
+_Query:_
 
 ```clojure
 [:find ?aname ?aname2
@@ -384,13 +384,13 @@ shapes, as described in the "Bindings" section of the
  :where (collab ?aname ?aname2)]
 ```
 
-*Query args:*
+_Query args:_
 
 ```clojure
 db, rules, ["John Lennon" "Paul McCartney" "George Harrison" "Ringo Starr"]))
 ```
 
-*Sample results:*
+_Sample results:_
 
 ```clojure
  ["George Harrison" "Richie Havens"]
@@ -408,10 +408,10 @@ db, rules, ["John Lennon" "Paul McCartney" "George Harrison" "Ringo Starr"]))
 What about collaborators of collaborators?  Let's find Paul
 McCartney's collaboration network to a depth of 2.
 
-*Question:* Who either directly collaborated with Paul McCartney, or
+_Question:_ Who either directly collaborated with Paul McCartney, or
  collaborated with one of his collaborators?
 
-*Query:*
+_Query:_
 
 ```clojure
 [:find ?aname2
@@ -419,13 +419,13 @@ McCartney's collaboration network to a depth of 2.
  :where (collab-net-2 ?aname ?aname2)]
 ```
 
-*Query args:*
+_Query args:_
 
 ```clojure
 db, rules, "Paul McCartney"
 ```
 
-*Sample results:*
+_Sample results:_
 
 ```clojure
  ["Andy Fairweather-Low"]
@@ -444,10 +444,10 @@ We used graph-walk rules to find the network above, but we could just
 as easily chain queries together, passing the results of one query
 into another query.
 
-*Question:* Who either directly collaborated with Paul McCartney, or
+_Question:_ Who either directly collaborated with Paul McCartney, or
 collaborated with one of his collaborators?
 
-*Query:*
+_Query:_
 
 ```clojure
 [:find ?aname2
@@ -455,7 +455,7 @@ collaborated with one of his collaborators?
  :where (collab ?aname ?aname2)]
 ```
 
-*Query args:*
+_Query args:_
 
 First time:
 
@@ -469,7 +469,7 @@ Second time:
 db, rules, resultsOfFirstQuery
 ```
 
-*Sample Results:*
+_Sample Results:_
 
 First time:
 
@@ -507,9 +507,9 @@ Let's play Battle of the Bands.  We can specify an attribute on which
 to compare two or more artists, and use aggregation to see who's has
 the most.  Now you can settle those bar room debates with data!
 
-*Question:* Who has more albums, Jay-Z or Beyoncé?
+_Question:_ Who has more albums, Jay-Z or Beyoncé?
 
-*Query:*
+_Query:_
 
 ```clojure
 [:find ?aname (count ?e)
@@ -520,13 +520,13 @@ the most.  Now you can settle those bar room debates with data!
  [?e ?criterion ?a]]
 ```
 
-*Query args:*
+_Query args:_
 
 ```clojure
 db, :abstractRelease/artists, ["Jay-Z", "Beyoncé Knowles"]
 ```
 
-*Result:*
+_Result:_
 
 ```clojure
 [["Beyoncé Knowles" 44] ["Jay-Z" 78]]
@@ -535,27 +535,12 @@ db, :abstractRelease/artists, ["Jay-Z", "Beyoncé Knowles"]
 You could do the same thing with `:track/artists` as the criterion to
 see who has more tracks.
 
-*Sample results:*
-
-```clojure
- ["Big Sean" "You"]
- ["Karaoke" "My Way"]
- ["The Slags" "Water"]
- ["Special Patrol" "I Don't Mind"]
- ["Phillip Boa and the Voodooclub" "Fire"]
- ["Day of the Sword" "After the Fire"]
- ["DJ Resist" "Sunrise"]
- ["The California Aggie Marching Band-uh!" "You Better You Bet"]
- ["Amazing Journey" "I'm Free"]
- ["Rainbow Brite" "Jingle Bells"]
-```
-
 ### Who Covered The Who?
 
-*Question:* Which artists have songs that might be covers of The Who
+_Question:_ Which artists have songs that might be covers of The Who
  (or vice versa)?
 
-*Query:*
+_Query:_
 
 ```clojure
 [:find ?aname ?tname
@@ -574,10 +559,25 @@ see who has more tracks.
  [?a2 :artist/name ?aname]]
 ```
 
-*Query args:*
+_Query args:_
 
 ```clojure
 db, "The Who"
+```
+
+_Sample results:_
+
+```clojure
+ ["Big Sean" "You"]
+ ["Karaoke" "My Way"]
+ ["The Slags" "Water"]
+ ["Special Patrol" "I Don't Mind"]
+ ["Phillip Boa and the Voodooclub" "Fire"]
+ ["Day of the Sword" "After the Fire"]
+ ["DJ Resist" "Sunrise"]
+ ["The California Aggie Marching Band-uh!" "You Better You Bet"]
+ ["Amazing Journey" "I'm Free"]
+ ["Rainbow Brite" "Jingle Bells"]
 ```
 
 ## Appendix 1: Example Rules
