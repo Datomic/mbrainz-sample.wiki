@@ -318,13 +318,16 @@ And a few by label.
 
 ### Who collaborated with one of the Beatles?
 
+```clojure
 (time (d/q '[:find ?aname ?aname2
              :in $ % [?aname ...]
              :where (collab ?aname ?aname2)]
            db rules ["John Lennon" "Paul McCartney" "Ringo Starr" "George Harrison"]))
+```
 
 ### Who covered Kiss?
 
+```clojure
 ;; which artists have songs that might be covers of the supplied artist (or vice versa)?
 (time (count (d/q '[:find ?aname ?tname
                     :in $ ?artist-name
@@ -339,6 +342,7 @@ And a few by label.
                     [(!= ?a2 ?a)]
                     [?a2 :artist/name ?aname]]
                   db "Kiss")))
+```
 
 ## Appendix 1: The Rules
 
