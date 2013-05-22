@@ -18,13 +18,11 @@ public class Query {
     Connection conn = connect(uri);
 
     Database db = conn.db();
-    String rules = "[]"; // Replace with rules from the section below
 
     q("[:find ?e" +
       ":in $ % ?name" +
       ":where [?e :artist/name ?name]]",
       db,
-      rules,
       "Lupe Fiasco");
 
   }
@@ -40,13 +38,11 @@ or from [Clojure](http://docs.datomic.com/clojure/index.html#datomic.api/q):
 (def conn (d/connect uri))
 
 (def db (d/db conn))
-(def rules []) ;; Replace with the rules from the section below
 
 (d/q '[:find ?e
        :in $ % ?name
        :where [?e :artist/name ?name]]
      db
-     rules
      "Lupe Fiasco")
 ```
 
@@ -55,13 +51,10 @@ The remaining arguments are the data sources to be queried.  They are
 bound, in the order they are passed, to the names in the `:in` clause
 of the query, according to the following rules:
 
-* Names starting with (or consisting of only) `$` should be bound to database values
-* Names starting with (or consisting of only) `%` should bind a ruleset
-* Names starting with `?` should bind a data literal (the string "Lupe Fiasco" in the example above).
-
-Any number of data sources can be passed into a query.  If only a
-single database value is passed in, the `:in` clause can be ommitted
-and the database will be automatically bound to `$`.
+* Names starting with (or consisting of only) `$` bind database values
+* Names starting with (or consisting of only) `%` bind rulesets
+* Names starting with `?` bind data literals (e.g. the string "Lupe Fiasco" in the example above).
+* Any number of data sources can be passed into a query
 
 Now we're ready to start the fun stuff.
 
@@ -101,13 +94,20 @@ And here is a sample of 10 results you'd get back:
  ["Clean Up Time"]
 ```
 
+### Results
+
 The results themselves are returned as a `java.util.HashSet`
 containing tuples of the results specified in the `:find` clause, in
 this case just a 1-tuple containing the track title.
 
+### Cache
+
 Run the query for a second time, and you'll notice it executes *much*
 faster.  Datomic has a local cache in each Peer, which warms up as we
-execute queries.
+execute queries.  These queries perform better as the JVM heap gets
+bigger, up to 4GB.
+
+### Joins
 
 If you're not familiar with John Lennon's post-Beatles work, many of
 the titles might not be familiar.  Let's figure out what albums these
@@ -154,7 +154,7 @@ Sample of 10 results:
 Neat, all posthumous releases in this sample.  I wonder which of
 his albums were released before his death.
 
-### Where Clauses
+### Expression Clauses
 
 So far we've only seen where clauses that look like:
 
@@ -211,34 +211,77 @@ Sample of 10 results:
  ["Gimme Some Truth" "Imagine" 1971]
 ```
 
-Here we use Clojure's `<=` function to filter the results to only those
-albums released during or before 1980.
+Here we use Clojure's `<=` function to filter the results to only the
+John Lennon albums released before or during 1980.
 
 ### Rules
 
+To reuse query logic across many queries, you can create and use rules
+like the following:
 
+```clojure
+[[(track-release ?t ?r)
+  [?m :medium/tracks ?t]
+  [?r :release/media ?m]]]
+```
+
+This rule is called `track-release`, and as defined in the first
+clause when given a bound set of track eids `?t`, will bind `?r` to
+the eids of the releases on which the tracks appear.  So we can
+re-write the John Lennon's albums query above as:
+
+```clojure
+[:find ?title ?album ?year
+ :in $ % ?artist-name
+ :where
+ [?a :artist/name   ?artist-name]
+ [?t :track/artists ?a]
+ [?t :track/name    ?title]
+ (track-release ?t ?r)
+ [?r :release/name  ?album]
+ [?r :release/year  ?year]]
+```
+
+And provide the data sources:
+
+* A database value
+* The rule set above
+* The literal string "John Lennon"
+
+The rule set goes in as `%`, and when you supply it, you can invoke
+the rules by name.  It is idiomatic to use round brackets for rule
+invocations, and square brackets for other clauses.
+
+For the queries that follow, when `%` is specified, it refers to the
+set of rules in [Appendix 1][rules] on this page.
 
 ### Fulltext
 
-The following query returns track entity ids based on a fulltext
-search.
+Let's find all of the tracks with the word "zombie" in the title!
+
+Query:
 
 ```clojure
-[:find ?track
+[:find ?title
  :in $ % ?search
- :where (track-search ?search ?track)]
+ :where
+ (track-search ?search ?track)
+ [?track :track/name ?title]]
+```
+
+Data sources:
+
+* A database value
+* The [ruleset][rules]
+* The our literal search string "zombie"
+
+Sample of 10 results:
+
+```clojure
+
 ```
 
 ### Data lookup
-
-These queries return tuples of attribute values, much like a SQL query
-might.
-
-```clojure
-[:find ?artists
- :in $ % ?title
- :where (title-artists ?title ?artists)]
-```
 
 ```clojure
 [:find ?artist ?rname ?type
@@ -342,7 +385,9 @@ And a few by label.
 
 ## Appendix 1: The Rules
 
-Some of the queries above use a rule set (supplied to query as \`%\`).
+[rules]: #appendix-1
+
+Some of the queries above use a rule set (supplied to query as `%`).
 The rules contain basic lookups, joins, and a graph-walking rule for
 finding the collaboration network of an artist to a depth of 4.  You
 could increase the depth by adding more rules according to the
