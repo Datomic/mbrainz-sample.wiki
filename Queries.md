@@ -74,7 +74,7 @@ Here's that query in Datomic datalog:
  [?t :track/name ?title]]
 ```
 
-Here are the data sources you would pass to that query:
+Here are the arguments you would pass to that query:
 
 * A database value
 * The literal string "John Lennon"
@@ -104,8 +104,9 @@ this case just a 1-tuple containing the track title.
 
 Run the query for a second time, and you'll notice it executes *much*
 faster.  Datomic has a local cache in each Peer, which warms up as we
- execute queries.  These queries perform better as the JVM heap gets
-bigger, up to 4GB.
+execute queries.  These queries perform better as the JVM heap gets
+bigger, up to 4GB, at which size the JVM starts to have its well-known
+long GC pauses.
 
 ### Joins
 
@@ -131,7 +132,7 @@ Query:
  [?r :release/year  ?year]]
 ```
 
-Data sources:
+Query args:
 
 * A database value
 * The literal string "John Lennon"
@@ -191,7 +192,7 @@ Query:
  [(<= ?year 1980)]]
 ```
 
-Data Sources:
+Query args:
 
 * A database value
 * The literal string "John Lennon"
@@ -211,7 +212,7 @@ Sample of 10 results:
  ["Gimme Some Truth" "Imagine" 1971]
 ```
 
-Here we use Clojure's `<=` function to filter the results to only the
+Here we use the `<=` function to filter the results to only the
 John Lennon albums released before or during 1980.
 
 ### Rules
@@ -242,7 +243,7 @@ re-write the John Lennon's albums query above as:
  [?r :release/year  ?year]]
 ```
 
-And provide the data sources:
+Query args:
 
 * A database value
 * The rule set above
@@ -269,7 +270,7 @@ Query:
  (track-info ?t ?title ?artist ?album ?year)]
 ```
 
-Data sources:
+Query args:
 
 * A database value
 * The [ruleset][rules]
