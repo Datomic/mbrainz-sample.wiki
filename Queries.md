@@ -104,7 +104,7 @@ this case just a 1-tuple containing the track title.
 
 Run the query for a second time, and you'll notice it executes *much*
 faster.  Datomic has a local cache in each Peer, which warms up as we
-execute queries.  These queries perform better as the JVM heap gets
+ execute queries.  These queries perform better as the JVM heap gets
 bigger, up to 4GB.
 
 ### Joins
@@ -262,11 +262,11 @@ Let's find all of the tracks with the word "zombie" in the title!
 Query:
 
 ```clojure
-[:find ?title
+[:find ?title ?artist ?album ?year
  :in $ % ?search
  :where
  (track-search ?search ?track)
- [?track :track/name ?title]]
+ (track-info ?t ?title ?artist ?album ?year)]
 ```
 
 Data sources:
@@ -278,7 +278,16 @@ Data sources:
 Sample of 10 results:
 
 ```clojure
-
+ ["Was a Zombie" "Twisted in Graves" "Deepsix vs. Twisted in Graves" 2007]
+ ["Zombie" "The Cranberries" "Unplugged and Exposed" 2001]
+ ["Zombie Ritual" "Japanische Kampfhörspiele" "Sektion JaKa" 1998]
+ ["Zombie (A-Team mix)" "Ororo" "Maxi Power, Volume 6" 1995]
+ ["Go Go Zombie" "Under a Nightmare" "Valley of the Scarecrow" 2004]
+ ["Zombie" "Disarm" "Really Fast, Volume 3" 1986]
+ ["Zombie Jig" "Benga" "Newstep" 2006]
+ ["Blood Zombie 2007" "Horror of 59" "The Golden Age of Sin" 2007]
+ ["What You Need (Zombie Nation remix)" "Tiga" "Ministry of Sound: Mashed 5" 2009]
+ ["Sex Zombie" "Red Aunts" "Drag" 1993]
 ```
 
 ### Data lookup
@@ -286,7 +295,8 @@ Sample of 10 results:
 ```clojure
 [:find ?artist ?rname ?type
  :in $ ?aname
- :where [?a :artist/name ?aname]
+ :where
+ [?a :artist/name ?aname]
  [?ar :abstractRelease/artists ?a]
  [?ar :abstractRelease/name ?rname]
  [?ar :abstractRelease/artistCredit ?artist]
@@ -402,25 +412,16 @@ ruleset programmatically, see
 These rules are as follows:
 
 ```clojure
-[;; Supply either:
- ;; ?t -- entity-ids of tracks
- ;; ?a -- entity-ids of artists
- [(track-artists ?t ?a)
-  [?t :track/artists ?a]]
-
- ;; Supply ?artist-name, and ?t will be bound to entity-ids of the
- ;; tracks by the artist(s) having ?artist-name
- [(artist-tracks ?artist-name ?t)
-  [?a :artist/name ?artist-name]
-  (track-artists ?t ?a)]
-
- ;; Supply ?title (the title of a track), and ?artist-name will be
- ;; bound to the names of artists contributing to a song having the
- ;; given ?title
- [(title-artist-names ?title ?artist-name)
-  [?t :track/name ?title]
-  (track-artists ?t ?a)
-  [?a :artist/name ?artist-name]]
+[;; Supply track entity-ids as ?t, and the other parameters will be
+ ;; bound to the corresponding information about the tracks
+ [(track-info ?t ?track-name ?artist-name ?album ?year)
+  [?t :track/name    ?track-name]
+  [?t :track/artists ?a]
+  [?a :artist/name   ?artist-name]
+  [?m :medium/tracks ?t]
+  [?r :release/media ?m]
+  [?r :release/name  ?album]
+  [?r :release/year  ?year]]
 
  ;; Supply ?a (artist entity-ids) and and integer ?max track duration,
  ;; and ?t, ?len will be bound to track entity-ids and lengths
@@ -429,11 +430,6 @@ These rules are as follows:
   [?t :track/artists ?a]
   [?t :track/duration ?len]
   [(< ?len ?max)]]
-
- ;; Same as short-track, but supply artist names instead of entity-ids
- [(artist-short-tracks ?artist-name ?t ?len ?max)
-  [?a :artist/name ?artist-name]
-  (short-track ?a ?t ?len ?max)]
 
  ;; Fulltext search on track.  Supply the query string ?q, and ?track
  ;; will be bound to entity-ids of tracks whose title matches the
