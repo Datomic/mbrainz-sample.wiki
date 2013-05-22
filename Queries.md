@@ -62,9 +62,9 @@ Now we're ready to start the fun stuff.
 
 Let's start with a simple query:
 
-_Question:_ what are the titles of all the tracks John Lennon played on?
+**Question:** what are the titles of all the tracks John Lennon played on?
 
-_Query:_
+**Query:**
 
 ```clojure
 [:find ?title
@@ -75,13 +75,13 @@ _Query:_
  [?t :track/name ?title]]
 ```
 
-_Query args:_
+**Query args:**
 
 ```clojure
 db, "John Lennon"
 ```
 
-_Sample results:_
+**Sample results:**
 
 ```clojure
  ["I Don't Want to Be a Soldier, I Don't Want to Die - Sax Overdub (7-4-71 NYC)"]
@@ -119,10 +119,10 @@ out how to navigate from track to album release, and figure out what
 attributes are available on each entity, you can refer to the
 [[Schema]].
 
-_Question:_ What are the titles, album names, and release years of John
+**Question:** What are the titles, album names, and release years of John
 Lennon's tracks?
 
-_Query:_
+**Query:**
 
 ```clojure
 [:find ?title ?album ?year
@@ -137,13 +137,13 @@ _Query:_
  [?r :release/year  ?year]]
 ```
 
-_Query args:_
+**Query args:**
 
 ```clojure
 db, "John Lennon"
 ```
 
-_Sample results:_
+**Sample results:**
 
 ```clojure
  ["Whatever Gets You Thru the Night" "Shaved Fish" 2007]
@@ -182,10 +182,10 @@ However, Datomic also allows us to execute arbitrary code as part of
 our queries.  To figure out which tracks were released before John
 Lennon's death, we can use a Java method or Clojure function.
 
-_Question:_ What are the titles, album names, and release years of the
+**Question:** What are the titles, album names, and release years of the
 John Lennon tracks released before or during 1980?
 
-_Query:_
+**Query:**
 
 ```clojure
 [:find ?title ?album ?year
@@ -201,13 +201,13 @@ _Query:_
  [(<= ?year 1980)]]
 ```
 
-_Query args:_
+**Query args:**
 
 ```clojure
 db, "John Lennon"
 ```
 
-_Sample results:_
+**Sample results:**
 
 ```clojure
  ["John & Yoko" "Unfinished Music No. 3: Wedding Album" 1969]
@@ -243,10 +243,10 @@ clause when given a bound set of track eids `?t`, will bind `?r` to
 the eids of the releases on which the tracks appear.  So we can
 re-write the John Lennon's albums query above as:
 
-_Question:_ What are the titles, album names, and release years of John
+**Question:** What are the titles, album names, and release years of John
 Lennon's tracks?
 
-_Query:_
+**Query:**
 
 ```clojure
 [:find ?title ?album ?year
@@ -260,13 +260,13 @@ _Query:_
  [?r :release/year  ?year]]
 ```
 
-_Query args:_
+**Query args:**
 
 ```clojure
 db, rules, "John Lennon"
 ```
 
-_Sample results:_
+**Sample results:**
 
 ```clojure
  ["Whatever Gets You Thru the Night" "Shaved Fish" 2007]
@@ -292,9 +292,9 @@ it refers to the set of example rules in [Appendix 1][rules] below.
 
 That reminds me, do I have the full collection of the Beatles' albums?
 
-_Question:_ What is the full set of Beatles albums?
+**Question:** What is the full set of Beatles albums?
 
-_Query:_
+**Query:**
 
 ```clojure
 [:find ?artist ?rname ?type
@@ -308,13 +308,13 @@ _Query:_
  [?type-e :db/ident ?type]]
 ```
 
-_Query args:_
+**Query args:**
 
 ```clojure
 db, "The Beatles"
 ```
 
-_Sample results_:
+**Sample results**:
 
 ```clojure
  ["The Beatles" "Michelle" :release.type/album]
@@ -333,10 +333,10 @@ _Sample results_:
 
 Let's find all of the tracks with the word "zombie" in the title!
 
-_Question:_ What are the titles, artists, album names, and release
+**Question:** What are the titles, artists, album names, and release
  years of all tracks having the word "zombie" in their titles?
 
-_Query:_
+**Query:**
 
 ```clojure
 [:find ?title ?artist ?album ?year
@@ -346,13 +346,13 @@ _Query:_
  (track-info ?track ?title ?artist ?album ?year)]
 ```
 
-_Query args:_
+**Query args:**
 
 ```clojure
 db, rules, "zombie"
 ```
 
-_Sample results:_
+**Sample results:**
 
 ```clojure
  ["Was a Zombie" "Twisted in Graves" "Deepsix vs. Twisted in Graves" 2007]
@@ -374,9 +374,9 @@ collaborated with whom.  We can also pass in data literals of various
 shapes, as described in the "Bindings" section of the
 [query docs](http://docs.datomic.com/query.html).
 
-_Question:_ Who collborated with one of the Beatles?
+**Question:** Who collborated with one of the Beatles?
 
-_Query:_
+**Query:**
 
 ```clojure
 [:find ?aname ?aname2
@@ -384,13 +384,13 @@ _Query:_
  :where (collab ?aname ?aname2)]
 ```
 
-_Query args:_
+**Query args:**
 
 ```clojure
 db, rules, ["John Lennon" "Paul McCartney" "George Harrison" "Ringo Starr"]))
 ```
 
-_Sample results:_
+**Sample results:**
 
 ```clojure
  ["George Harrison" "Richie Havens"]
@@ -408,10 +408,10 @@ _Sample results:_
 What about collaborators of collaborators?  Let's find Paul
 McCartney's collaboration network to a depth of 2.
 
-_Question:_ Who either directly collaborated with Paul McCartney, or
+**Question:** Who either directly collaborated with Paul McCartney, or
  collaborated with one of his collaborators?
 
-_Query:_
+**Query:**
 
 ```clojure
 [:find ?aname2
@@ -419,13 +419,13 @@ _Query:_
  :where (collab-net-2 ?aname ?aname2)]
 ```
 
-_Query args:_
+**Query args:**
 
 ```clojure
 db, rules, "Paul McCartney"
 ```
 
-_Sample results:_
+**Sample results:**
 
 ```clojure
  ["Andy Fairweather-Low"]
@@ -444,10 +444,10 @@ We used graph-walk rules to find the network above, but we could just
 as easily chain queries together, passing the results of one query
 into another query.
 
-_Question:_ Who either directly collaborated with Paul McCartney, or
+**Question:** Who either directly collaborated with Paul McCartney, or
 collaborated with one of his collaborators?
 
-_Query:_
+**Query:**
 
 ```clojure
 [:find ?aname2
@@ -455,7 +455,7 @@ _Query:_
  :where (collab ?aname ?aname2)]
 ```
 
-_Query args:_
+**Query args:**
 
 First time:
 
@@ -469,7 +469,7 @@ Second time:
 db, rules, resultsOfFirstQuery
 ```
 
-_Sample Results:_
+**Sample Results:**
 
 First time:
 
@@ -507,9 +507,9 @@ Let's play Battle of the Bands.  We can specify an attribute on which
 to compare two or more artists, and use aggregation to see who's has
 the most.  Now you can settle those bar room debates with data!
 
-_Question:_ Who has more albums, Jay-Z or Beyoncé?
+**Question:** Who has more albums, Jay-Z or Beyoncé?
 
-_Query:_
+**Query:**
 
 ```clojure
 [:find ?aname (count ?e)
@@ -520,13 +520,13 @@ _Query:_
  [?e ?criterion ?a]]
 ```
 
-_Query args:_
+**Query args:**
 
 ```clojure
 db, :abstractRelease/artists, ["Jay-Z", "Beyoncé Knowles"]
 ```
 
-_Result:_
+**Result:**
 
 ```clojure
 [["Beyoncé Knowles" 44] ["Jay-Z" 78]]
@@ -537,10 +537,10 @@ see who has more tracks.
 
 ### Who Covered The Who?
 
-_Question:_ Which artists have songs that might be covers of The Who
+**Question:** Which artists have songs that might be covers of The Who
  (or vice versa)?
 
-_Query:_
+**Query:**
 
 ```clojure
 [:find ?aname ?tname
@@ -559,13 +559,13 @@ _Query:_
  [?a2 :artist/name ?aname]]
 ```
 
-_Query args:_
+**Query args:**
 
 ```clojure
 db, "The Who"
 ```
 
-_Sample results:_
+**Sample results:**
 
 ```clojure
  ["Big Sean" "You"]
