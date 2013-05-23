@@ -7,6 +7,8 @@ You can query the database from
 ```Java
 package datomic.samples.mbrainz;
 
+import java.util.*;
+
 import datomic.Connection;
 import datomic.Database;
 import static datomic.Peer.*;
@@ -19,12 +21,12 @@ public class Query {
 
     Database db = conn.db();
 
-    q("[:find ?e" +
+    Collection<List<Object>> result = q("[:find ?e" +
       ":in $ % ?name" +
       ":where [?e :artist/name ?name]]",
-      db,
-      "Lupe Fiasco");
+      db, "Lupe Fiasco");
 
+    System.out.println(result);
   }
 }
 ```
@@ -62,7 +64,7 @@ Now we're ready to start the fun stuff.
 
 Let's start with a simple query:
 
-**Question:** what are the titles of all the tracks John Lennon played on?
+**Question:** What are the titles of all the tracks John Lennon played on?
 
 **Query:**
 
