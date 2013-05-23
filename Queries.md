@@ -1,7 +1,7 @@
 We provide the queries below as [EDN](http://edn-format.org) data. For
 your convenience, a
-[java file](examples/java/datomic/samples/Mbrainz.java) and a
-[clojure file](examples/clj/datomic/samples/mbrainz.clj) containing
+[java file](//github.com/Datomic/mbrainz-sample/blob/master/examples/java/datomic/samples/Mbrainz.java) and a
+[clojure file](//github.com/Datomic/mbrainz-sample/blob/master/examples/clj/datomic/samples/mbrainz.clj) containing
 the corresponding query API calls are included with the project.
 
 ## Running the Queries
