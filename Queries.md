@@ -1,3 +1,9 @@
+We provide the queries below as [EDN](http://edn-format.org) data. For
+your convenience, a
+[java file](examples/java/datomic/samples/Mbrainz.java) and a
+[clojure file](examples/clj/datomic/samples/mbrainz.clj) containing
+the corresponding query API calls are included with the project.
+
 ## Running the Queries
 
 You can query the database from
@@ -64,7 +70,7 @@ Now we're ready to start the fun stuff.
 
 Let's start with a simple query:
 
-**Question:** What are the titles of all the tracks John Lennon played on?
+#### What are the titles of all the tracks John Lennon played on?
 
 **Query:**
 
@@ -121,8 +127,7 @@ out how to navigate from track to album release, and figure out what
 attributes are available on each entity, you can refer to the
 [[Schema]].
 
-**Question:** What are the titles, album names, and release years of John
-Lennon's tracks?
+#### What are the titles, album names, and release years of John Lennon's tracks?
 
 **Query:**
 
@@ -184,8 +189,7 @@ However, Datomic also allows us to execute arbitrary code as part of
 our queries.  To figure out which tracks were released before John
 Lennon's death, we can use a Java method or Clojure function.
 
-**Question:** What are the titles, album names, and release years of the
-John Lennon tracks released before or during 1980?
+#### What are the titles, album names, and release years of the John Lennon tracks released before or during 1980?
 
 **Query:**
 
@@ -245,8 +249,7 @@ clause when given a bound set of track eids `?t`, will bind `?r` to
 the eids of the releases on which the tracks appear.  So we can
 re-write the John Lennon's albums query above as:
 
-**Question:** What are the titles, album names, and release years of John
-Lennon's tracks?
+#### What are the titles, album names, and release years of John Lennon's tracks?
 
 **Query:**
 
@@ -294,7 +297,7 @@ it refers to the set of example rules in [Appendix 1][rules] below.
 
 That reminds me, do I have the full collection of the Beatles' albums?
 
-**Question:** What is the full set of Beatles albums?
+#### What is the full set of Beatles albums?
 
 **Query:**
 
@@ -335,7 +338,7 @@ db, "The Beatles"
 
 Let's find all of the tracks with the word "zombie" in the title!
 
-**Question:** What are the titles, artists, album names, and release
+#### What are the titles, artists, album names, and release
  years of all tracks having the word "zombie" in their titles?
 
 **Query:**
@@ -376,7 +379,7 @@ collaborated with whom.  We can also pass in data literals of various
 shapes, as described in the "Bindings" section of the
 [query docs](http://docs.datomic.com/query.html).
 
-**Question:** Who collborated with one of the Beatles?
+#### Who collborated with one of the Beatles?
 
 **Query:**
 
@@ -410,8 +413,7 @@ db, rules, ["John Lennon" "Paul McCartney" "George Harrison" "Ringo Starr"]))
 What about collaborators of collaborators?  Let's find Paul
 McCartney's collaboration network to a depth of 2.
 
-**Question:** Who either directly collaborated with Paul McCartney, or
- collaborated with one of his collaborators?
+#### Who either directly collaborated with Paul McCartney, or collaborated with one of his collaborators?
 
 **Query:**
 
@@ -446,8 +448,7 @@ We used graph-walk rules to find the network above, but we could just
 as easily chain queries together, passing the results of one query
 into another query.
 
-**Question:** Who either directly collaborated with Paul McCartney, or
-collaborated with one of his collaborators?
+#### Who either directly collaborated with Paul McCartney, or collaborated with one of his collaborators?
 
 **Query:**
 
@@ -509,7 +510,7 @@ Let's play Battle of the Bands.  We can specify an attribute on which
 to compare two or more artists, and use aggregation to see who's has
 the most.  Now you can settle those bar room debates with data!
 
-**Question:** Who has more albums, Jay-Z or Beyoncé?
+#### Who has more albums, Jay-Z or Beyoncé?
 
 **Query:**
 
@@ -539,8 +540,7 @@ see who has more tracks.
 
 ### Who Covered The Who?
 
-**Question:** Which artists have songs that might be covers of The Who
- (or vice versa)?
+#### Which artists have songs that might be covers of The Who (or vice versa)?
 
 **Query:**
 
