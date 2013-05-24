@@ -323,11 +323,6 @@ of the release.
       <td>one</td>
     </tr>
     <tr>
-      <td>:medium/name</td>
-      <td>fulltext string</td>
-      <td>one</td>
-    </tr>
-    <tr>
       <td>:medium/format</td>
       <td>enum ref, one of:
         <ul>
