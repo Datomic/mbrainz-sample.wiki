@@ -27,9 +27,12 @@ public class Query {
 
     Database db = conn.db();
 
-    Collection<List<Object>> result = q("[:find ?e" +
-      ":in $ % ?name" +
-      ":where [?e :artist/name ?name]]",
+    Collection<List<Object>> result = q("[:find ?id ?type ?gender" +
+      ":in $ ?name" +
+      ":where [?e :artist/name ?name]" +
+      "[?e :artist/gid ?id]" +
+      "[?e :artist/type ?type]" +
+      "[?e :artist/gender ?gender]]",
       db, "Lupe Fiasco");
 
     System.out.println(result);
@@ -47,9 +50,13 @@ or from [Clojure](http://docs.datomic.com/clojure/index.html#datomic.api/q):
 
 (def db (d/db conn))
 
-(d/q '[:find ?e
-       :in $ % ?name
-       :where [?e :artist/name ?name]]
+(d/q '[:find ?id ?type ?gender
+       :in $ ?name
+       :where
+       [?e :artist/name ?name]
+       [?e :artist/gid ?id]
+       [?e :artist/type ?type]
+       [?e :artist/gender ?gender]]
      db
      "Lupe Fiasco")
 ```
