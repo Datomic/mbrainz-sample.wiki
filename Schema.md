@@ -7,7 +7,6 @@ assumptions and combined some entities.  In particular:
 
 * We omit any notion of [Work](http://musicbrainz.org/doc/Work)
 * We combine Track, Tracklist and [Recording](http://musicbrainz.org/doc/Recording) into simply "track"
-* We de-normalize to use :db.cardinality/many where appropriate
 * We renamed [Release group](http://musicbrainz.org/doc/Release_Group) to "abstractRelease"
 
 ## Abstract Release vs. Release vs. Medium
