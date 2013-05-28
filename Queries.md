@@ -591,7 +591,7 @@ db, "The Who"
 
 ## Appendix 1: Example Rules
 
-[rules]: #appendix-1
+[rules]: #appendix-1-example-rules
 
 Some of the queries above use a rule set (supplied to query as `%`).
 The example rules contain basic lookups, joins, and a graph-walking
