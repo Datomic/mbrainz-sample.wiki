@@ -67,7 +67,7 @@ bound, in the order they are passed, to the names in the `:in` clause
 of the query, according to the following rules:
 
 * Names starting with (or consisting of only) `$` bind database values
-* Names starting with (or consisting of only) `%` bind rulesets
+* Names starting with (or consisting of only) `%` bind rule sets
 * Names starting with `?` bind data literals (e.g. the string "Lupe Fiasco" in the example above).
 * Any number of data sources can be passed into a query
 
@@ -386,7 +386,7 @@ collaborated with whom.  We can also pass in data literals of various
 shapes, as described in the "Bindings" section of the
 [query docs](http://docs.datomic.com/query.html).
 
-#### Who collborated with one of the Beatles?
+#### Who collaborated with one of the Beatles?
 
 **Query:**
 
@@ -598,7 +598,7 @@ The example rules contain basic lookups, joins, and a graph-walking
 rule for finding the collaboration network of an artist to a depth of 4.
 You could increase the depth by adding more rules according to the
 recursive pattern.  For an example of generating such a graph-walk
-ruleset programmatically, see
+rule set programmatically, see
 [rules.clj](//github.com/Datomic/mbrainz-sample/blob/master/src/datomic/samples/mbrainz/rules.clj)
 
 These rules are as follows:

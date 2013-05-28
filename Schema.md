@@ -23,7 +23,7 @@ duplicate releases.  To find just the "work of art" level album
 entity, query for abstractRelease.
 
 The media are the physical components comprising a release (disks,
-CDs, tapes, cartriges, piano rolls).  One medium will have several
+CDs, tapes, cartridges, piano rolls).  One medium will have several
 tracks, and the total tracks across all media represent the track list
 of the release.
 
