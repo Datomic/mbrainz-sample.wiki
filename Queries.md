@@ -599,7 +599,7 @@ rule for finding the collaboration network of an artist to a depth of 4.
 You could increase the depth by adding more rules according to the
 recursive pattern.  For an example of generating such a graph-walk
 rule set programmatically, see
-[rules.clj](//github.com/Datomic/mbrainz-sample/blob/master/src/datomic/samples/mbrainz/rules.clj)
+[rules.clj](//github.com/Datomic/mbrainz-sample/blob/master/src/clj/datomic/samples/mbrainz/rules.clj)
 
 These rules are as follows:
 
