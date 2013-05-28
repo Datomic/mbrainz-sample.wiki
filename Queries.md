@@ -399,7 +399,7 @@ shapes, as described in the "Bindings" section of the
 **Query args:**
 
 ```clojure
-db, rules, ["John Lennon" "Paul McCartney" "George Harrison" "Ringo Starr"]))
+db, rules, ["John Lennon" "Paul McCartney" "George Harrison" "Ringo Starr"]
 ```
 
 **Sample results:**
