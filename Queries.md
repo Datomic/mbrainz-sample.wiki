@@ -515,7 +515,7 @@ Second time:
 
 Let's play Battle of the Bands.  We can specify an attribute on which
 to compare two or more artists, and use aggregation to see who's has
-the most.  Now you can settle those bar room debates with data!
+the most.  Now you can settle those barroom debates with data!
 
 #### Who has more albums, Jay-Z or Beyoncé?
 
