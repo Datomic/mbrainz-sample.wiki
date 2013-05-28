@@ -108,22 +108,22 @@ of the release.
       <td>one</td>
     </tr>
     <tr>
-      <td>:artist/endMonth</td>
-      <td>long</td>
-      <td>one</td>
-    </tr>
-    <tr>
-      <td>:artist/endDay</td>
-      <td>long</td>
-      <td>one</td>
-    </tr>
-    <tr>
       <td>:artist/startDay</td>
       <td>long</td>
       <td>one</td>
     </tr>
     <tr>
       <td>:artist/endYear</td>
+      <td>long</td>
+      <td>one</td>
+    </tr>
+    <tr>
+      <td>:artist/endMonth</td>
+      <td>long</td>
+      <td>one</td>
+    </tr>
+    <tr>
+      <td>:artist/endDay</td>
       <td>long</td>
       <td>one</td>
     </tr>
@@ -209,22 +209,17 @@ of the release.
   </tfoot>
   <tbody>
     <tr>
-      <td>:label/startMonth</td>
-      <td>long</td>
-      <td>one</td>
-    </tr>
-    <tr>
       <td>:label/startYear</td>
       <td>indexed long</td>
       <td>one</td>
     </tr>
     <tr>
-      <td>:label/endDay</td>
+      <td>:label/startMonth</td>
       <td>long</td>
       <td>one</td>
     </tr>
     <tr>
-      <td>:label/endMonth</td>
+      <td>:label/startDay</td>
       <td>long</td>
       <td>one</td>
     </tr>
@@ -234,7 +229,12 @@ of the release.
       <td>one</td>
     </tr>
     <tr>
-      <td>:label/startDay</td>
+      <td>:label/endMonth</td>
+      <td>long</td>
+      <td>one</td>
+    </tr>
+    <tr>
+      <td>:label/endDay</td>
       <td>long</td>
       <td>one</td>
     </tr>
@@ -392,12 +392,12 @@ of the release.
       <td>one</td>
     </tr>
     <tr>
-      <td>:release/day</td>
+      <td>:release/month</td>
       <td>long</td>
       <td>one</td>
     </tr>
     <tr>
-      <td>:release/month</td>
+      <td>:release/day</td>
       <td>long</td>
       <td>one</td>
     </tr>
