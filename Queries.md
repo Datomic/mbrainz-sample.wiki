@@ -589,9 +589,9 @@ db, "The Who"
  ["Rainbow Brite" "Jingle Bells"]
 ```
 
-## Appendix 1: Example Rules
+## Appendix: Example Rules
 
-[rules]: ./Queries#appendix-1-example-rules
+[rules]: ./Queries#appendix-example-rules
 
 Some of the queries above use a rule set (supplied to query as `%`).
 The example rules contain basic lookups, joins, and a graph-walking
