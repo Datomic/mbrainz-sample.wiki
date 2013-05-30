@@ -343,10 +343,9 @@ db, "The Beatles"
 
 ### Fulltext
 
-Let's find all of the tracks with the word "zombie" in the title!
+Let's find all of the tracks with the word "nevermore" in the title.
 
-#### What are the titles, artists, album names, and release
- years of all tracks having the word "zombie" in their titles?
+#### What are the titles, artists, album names, and release years of all tracks having the word "nevermore" in their titles?
 
 **Query:**
 
@@ -361,22 +360,25 @@ Let's find all of the tracks with the word "zombie" in the title!
 **Query args:**
 
 ```clojure
-db, rules, "zombie"
+db, rules, "nevermore"
 ```
 
 **Sample results:**
 
 ```clojure
- ["Was a Zombie" "Twisted in Graves" "Deepsix vs. Twisted in Graves" 2007]
- ["Zombie" "The Cranberries" "Unplugged and Exposed" 2001]
- ["Zombie Ritual" "Japanische Kampfhörspiele" "Sektion JaKa" 1998]
- ["Zombie (A-Team mix)" "Ororo" "Maxi Power, Volume 6" 1995]
- ["Go Go Zombie" "Under a Nightmare" "Valley of the Scarecrow" 2004]
- ["Zombie" "Disarm" "Really Fast, Volume 3" 1986]
- ["Zombie Jig" "Benga" "Newstep" 2006]
- ["Blood Zombie 2007" "Horror of 59" "The Golden Age of Sin" 2007]
- ["What You Need (Zombie Nation remix)" "Tiga" "Ministry of Sound: Mashed 5" 2009]
- ["Sex Zombie" "Red Aunts" "Drag" 1993]
+ ["Nevermore (Sleep Dyad 2)" "DJ Food" "Kaleidoscope" 2000]
+ ["Nevermore" "AirFare" "Hotel Moscow" 2008]
+ ["Nevermore (live)"
+  "The Soundtrack of Our Lives"
+  "VISIONS: 15th Anniversary Live.Special"
+  2006]
+ ["Nevermore (Ending)" "Eddie Jobson" "Ultimate Zero Tour: Live" 2010]
+ ["Nevermore" "Icarus Witch" "Capture the Magic" 2006]
+ ["Nevermore" "Maika Makovski" "Desaparecer" 2011]
+ ["Nevermore" "Two Lone Swordsmen" "Wrong Meeting" 2007]
+ ["Nevermore" "Midge Ure" "10" 2008]
+ ["Nevermore" "Dark Moor" "The Gates of Oblivion" 2002]
+ ["Nevermore" "Noël Coward" "Conversation Piece" 2005]
 ```
 
 ### Graph walk
