@@ -1,14 +1,17 @@
+## Sample files
+
 We provide the queries below as [EDN](http://edn-format.org) data. For
-your convenience, a
-[java file](//github.com/Datomic/mbrainz-sample/blob/master/examples/java/datomic/samples/Mbrainz.java) and a
-[clojure file](//github.com/Datomic/mbrainz-sample/blob/master/examples/clj/datomic/samples/mbrainz.clj) containing
-the corresponding query API calls are included with the project.
+your convenience, we have included a
+[java file](//github.com/Datomic/mbrainz-sample/blob/master/examples/java/datomic/samples/Mbrainz.java)
+and a
+[clojure file](//github.com/Datomic/mbrainz-sample/blob/master/examples/clj/datomic/samples/mbrainz.clj)
+containing the corresponding query API calls.
 
 ## Running the Queries
 
-You can query the database from
-[Java](http://docs.datomic.com/javadoc/datomic/Peer.html#q(java.lang.Object,%20java.lang.Object...\)
-):
+You can
+[query the database](http://docs.datomic.com/javadoc/datomic/Peer.html#q(java.lang.Object,%20java.lang.Object...\)
+) from Java:
 
 ```Java
 package datomic.samples.mbrainz;
@@ -40,7 +43,7 @@ public class Query {
 }
 ```
 
-or from [Clojure](http://docs.datomic.com/clojure/index.html#datomic.api/q):
+or [query it](http://docs.datomic.com/clojure/index.html#datomic.api/q) from Clojure:
 
 ```clojure
 (require '[datomic.api :as d])
@@ -109,6 +112,7 @@ db, "John Lennon"
  ["Meeting at the Indica Gallery"]
  ["How Do You Sleep? (alternate vocal)"]
  ["Clean Up Time"]
+ ...
 ```
 
 ### Results
@@ -170,6 +174,7 @@ db, "John Lennon"
  ["Real Life" "The Complete Lost Lennon Tapes, Volume 15" 1998]
  ["Instant Karma! (We All Shine on)" "The Very Best of Legends" 2005]
  ["Oh Yoko! - Acoustic Demo (Mid 1969)" "Imagine: All the Outtakes" 1994]
+ ...
 ```
 
 Neat, all posthumous releases in this sample.  I wonder which of
@@ -233,6 +238,7 @@ db, "John Lennon"
  ["Whatever Gets You Thru the Night" "Walls and Bridges" 1974]
  ["It's So Hard" "Imagine" 1971]
  ["Gimme Some Truth" "Imagine" 1971]
+ ...
 ```
 
 Here we use the `<=` function to filter the results to only the
@@ -291,6 +297,7 @@ db, rules, "John Lennon"
  ["Real Life" "The Complete Lost Lennon Tapes, Volume 15" 1998]
  ["Instant Karma! (We All Shine on)" "The Very Best of Legends" 2005]
  ["Oh Yoko! - Acoustic Demo (Mid 1969)" "Imagine: All the Outtakes" 1994]
+ ...
 ```
 
 Notice the results are the same as the rule-less version above.
@@ -300,7 +307,7 @@ the rules by name.  It is idiomatic to use round brackets for rule
 invocations, and square brackets for other clauses.
 
 For the queries that follow, when `rules` is specified as a query arg,
-it refers to the set of example rules in [Appendix 1][rules] below.
+it refers to the set of example rules in [Appendix][rules] below.
 
 That reminds me, do I have the full collection of the Beatles' albums?
 
@@ -339,6 +346,7 @@ db, "The Beatles"
  ["The Beatles" "And I Love Her" :release.type/single]
  ["The Beatles" "Sgt. Pepper’s Lonely Hearts Club Band / With a Little Help From My Friends" :release.type/single]
  ["The Beatles" "Ultra Rare Trax, Volume 7" :release.type/other]
+ ...
 ```
 
 ### Fulltext
@@ -379,6 +387,7 @@ db, rules, "nevermore"
  ["Nevermore" "Midge Ure" "10" 2008]
  ["Nevermore" "Dark Moor" "The Gates of Oblivion" 2002]
  ["Nevermore" "Noël Coward" "Conversation Piece" 2005]
+ ...
 ```
 
 ### Graph walk
@@ -417,6 +426,7 @@ db, rules, ["John Lennon" "Paul McCartney" "George Harrison" "Ringo Starr"]
  ["Ringo Starr" "Quincy Jones"]
  ["George Harrison" "Chrissie Hynde"]
  ["George Harrison" "Ron Wood"]
+ ...
 ```
 
 What about collaborators of collaborators?  Let's find Paul
@@ -451,6 +461,7 @@ db, rules, "Paul McCartney"
  ["Lee Ritenour"]
  ["Smokey Robinson"]
  ["Savage Garden"]
+ ...
 ```
 
 We used graph-walk rules to find the network above, but we could just
@@ -496,6 +507,7 @@ First time:
  ["Stock Aitken Waterman"]
  ["George Benson"]
  ["Denny Laine"]
+ ...
 ```
 
 Second time:
@@ -511,6 +523,7 @@ Second time:
  ["Smokey Robinson"]
  ["Savage Garden"]
  ["Joe Lovano"]
+ ...
 ```
 
 ### Aggregation
@@ -589,6 +602,7 @@ db, "The Who"
  ["The California Aggie Marching Band-uh!" "You Better You Bet"]
  ["Amazing Journey" "I'm Free"]
  ["Rainbow Brite" "Jingle Bells"]
+ ...
 ```
 
 ## Appendix: Example Rules
@@ -597,13 +611,13 @@ db, "The Who"
 
 Some of the queries above use a rule set (supplied to query as `%`).
 The example rules contain basic lookups, joins, and a graph-walking
-rule for finding the collaboration network of an artist to a depth of 4.
-You could increase the depth by adding more rules according to the
-recursive pattern.  For an example of generating such a graph-walk
-rule set programmatically, see
-[rules.clj](//github.com/Datomic/mbrainz-sample/blob/master/src/clj/datomic/samples/mbrainz/rules.clj)
-
-These rules are as follows:
+rule for finding the collaboration network of an artist to a depth of
+4.  You could increase the depth by adding more rules according to the
+recursive pattern.  The rules are generated from the functions in
+[rules.clj](//github.com/Datomic/mbrainz-sample/blob/master/src/clj/datomic/samples/mbrainz/rules.clj),
+are included as an
+[EDN file](//github.com/Datomic/mbrainz-sample/blob/master/resources/rules.edn)
+in the project, and are also listed here:
 
 ```clojure
 [;; Given ?t bound to track entity-ids, binds ?r to the corresponding
