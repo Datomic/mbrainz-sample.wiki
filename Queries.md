@@ -10,8 +10,7 @@ containing the corresponding query API calls.
 ## Running the Queries
 
 You can
-[query the database](http://docs.datomic.com/javadoc/datomic/Peer.html#q(java.lang.Object,%20java.lang.Object...\)
-) from Java:
+[query the database](http://docs.datomic.com/javadoc/datomic/Peer.html#q\(java.lang.Object,%20java.lang.Object...\)) from Java:
 
 ```Java
 package datomic.samples.mbrainz;
