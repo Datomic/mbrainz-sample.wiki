@@ -308,51 +308,11 @@ invocations, and square brackets for other clauses.
 For the queries that follow, when `rules` is specified as a query arg,
 it refers to the set of example rules in [Appendix][rules] below.
 
-That reminds me, do I have the full collection of the Beatles' albums?
-
-#### What is the full set of Beatles albums?
-
-**Query:**
-
-```clojure
-[:find ?artist ?rname ?type
- :in $ ?aname
- :where
- [?a :artist/name ?aname]
- [?ar :abstractRelease/artists ?a]
- [?ar :abstractRelease/name ?rname]
- [?ar :abstractRelease/artistCredit ?artist]
- [?ar :abstractRelease/type ?type-e]
- [?type-e :db/ident ?type]]
-```
-
-**Query args:**
-
-```clojure
-db, "The Beatles"
-```
-
-**Sample results**:
-
-```clojure
- ["The Beatles" "Michelle" :release.type/album]
- ["The Beatles" "Another Sessions... Plus" :release.type/other]
- ["The Beatles" "Documents, Volume 2" :release.type/other]
- ["The Beatles" "West Coast Invasion" :release.type/other]
- ["The Beatles" "Past Masters, Volume Two" :release.type/album]
- ["The Beatles" "Golden Best 20, Volume 1" :release.type/album]
- ["The Beatles" "Interview Picture Disc, Volume 2" :release.type/other]
- ["The Beatles" "And I Love Her" :release.type/single]
- ["The Beatles" "Sgt. Pepper’s Lonely Hearts Club Band / With a Little Help From My Friends" :release.type/single]
- ["The Beatles" "Ultra Rare Trax, Volume 7" :release.type/other]
- ...
-```
-
 ### Fulltext
 
 Let's find all of the tracks with the word "nevermore" in the title.
 
-#### What are the titles, artists, album names, and release years of all tracks having the word "nevermore" in their titles?
+#### What are the titles, artists, album names, and release years of all tracks having the word "always" in their titles?
 
 **Query:**
 
@@ -367,7 +327,7 @@ Let's find all of the tracks with the word "nevermore" in the title.
 **Query args:**
 
 ```clojure
-db, rules, "nevermore"
+db, rules, "always"
 ```
 
 **Sample results:**
@@ -525,40 +485,6 @@ Second time:
  ...
 ```
 
-### Aggregation
-
-Let's play Battle of the Bands.  We can specify an attribute on which
-to compare two or more artists, and use aggregation to see who's has
-the most.  Now you can settle those barroom debates with data!
-
-#### Who has more albums, Jay-Z or Beyoncé?
-
-**Query:**
-
-```clojure
-[:find ?aname (count ?e)
- :with ?a
- :in $ ?criterion [?aname ...]
- :where
- [?a :artist/name ?aname]
- [?e ?criterion ?a]]
-```
-
-**Query args:**
-
-```clojure
-db, :abstractRelease/artists, ["Jay-Z", "Beyoncé Knowles"]
-```
-
-**Result:**
-
-```clojure
-[["Beyoncé Knowles" 44] ["Jay-Z" 78]]
-```
-
-You could do the same thing with `:track/artists` as the criterion to
-see who has more tracks.
-
 ### Who Covered The Who?
 
 #### Which artists have songs that might be covers of The Who (or vice versa)?
@@ -591,16 +517,17 @@ db, "The Who"
 **Sample results:**
 
 ```clojure
- ["Big Sean" "You"]
- ["Karaoke" "My Way"]
- ["The Slags" "Water"]
- ["Special Patrol" "I Don't Mind"]
- ["Phillip Boa and the Voodooclub" "Fire"]
- ["Day of the Sword" "After the Fire"]
- ["DJ Resist" "Sunrise"]
- ["The California Aggie Marching Band-uh!" "You Better You Bet"]
- ["Amazing Journey" "I'm Free"]
- ["Rainbow Brite" "Jingle Bells"]
+["Trúbrot" "Relax"]
+["Pete Townshend" "Sally Simpson"]
+["Arthur Brown's Kingdom Come" "Water"]
+["London Symphony Orchestra" "Go to the Mirror Boy"]
+["Santana" "Welcome"]
+["Pete Townshend" "Overture"]
+["Al Kooper" "Overture"]
+["The Rolling Stones" "The Last Time"]
+["Sandy Denny" "It's a Boy"]
+["Dada" "The Last Time"]
+["Jimmy Van Heusen" "Overture"]
  ...
 ```
 
