@@ -30,8 +30,8 @@ public class Query {
     Database db = conn.db();
 
     Collection<List<Object>> result = q("[:find ?id ?type ?gender" +
-      ":in $ ?name" +
-      ":where [?e :artist/name ?name]" +
+      ":in $ ?name " +
+      ":where [?e :artist/name ?name] " +
       "[?e :artist/gid ?id]" +
       "[?e :artist/type ?type]" +
       "[?e :artist/gender ?gender]]",
