@@ -33,9 +33,11 @@ public class Query {
       ":in $ ?name " +
       ":where [?e :artist/name ?name] " +
       "[?e :artist/gid ?id]" +
-      "[?e :artist/type ?type]" +
-      "[?e :artist/gender ?gender]]",
-      db, "Lupe Fiasco");
+      "[?e :artist/type ?teid]" +
+      "[?teid :db/ident ?type]" +
+      "[?e :artist/gender ?geid]" +
+      "[?geid :db/ident ?gender]]",
+      db, "Janis Joplin");
 
     System.out.println(result);
   }
@@ -57,10 +59,13 @@ or [query it](http://docs.datomic.com/clojure/index.html#datomic.api/q) from Clo
        :where
        [?e :artist/name ?name]
        [?e :artist/gid ?id]
-       [?e :artist/type ?type]
-       [?e :artist/gender ?gender]]
+       [?e :artist/type ?teid]
+       [?teid :db/ident ?type]
+       [?e :artist/gender ?geid]
+       [?geid :db/ident ?gender]]
      db
-     "Lupe Fiasco")
+     "Janis Joplin")
+
 ```
 
 The first parameter to the `Peer.q()` function is the query itself.
@@ -101,16 +106,16 @@ db, "John Lennon"
 **Sample results:**
 
 ```clojure
- ["I Don't Want to Be a Soldier, I Don't Want to Die - Sax Overdub (7-4-71 NYC)"]
- ["Real Love (Speech Removed) (Short version)"]
- ["Hound Dog"]
- ["San Francisco Bay Blues"]
- ["Tower Records Spot"]
- ["Move Over Ms. L."]
- ["Gimme Some Truth (remix)"]
- ["Meeting at the Indica Gallery"]
- ["How Do You Sleep? (alternate vocal)"]
- ["Clean Up Time"]
+ ["Meat City"]
+ ["Intuition"]
+ ["Radio Play"]
+ ["Dizzy Miss Lizzy"]
+ ["Sunday Bloody Sunday"]
+ ["I Found Out"]
+ ["It's So Hard"]
+ ["Nutopian International Anthem"]
+ ["Jealous Guy"]
+ ["Imagine"]
  ...
 ```
 
@@ -163,21 +168,18 @@ db, "John Lennon"
 **Sample results:**
 
 ```clojure
- ["Whatever Gets You Thru the Night" "Shaved Fish" 2007]
- ["Bring on the Lucie (Freda People)" "The Complete Lost Lennon Tapes, Volume 9" 1997]
+ ["New York City" "Some Time in New York City" 1972]
+ [["Open Your Box" "Power to the People" 1971]]
  ["Happy X-Mas (War Is Over)" "Rock Christmas, Volume 5" 1996]
- ["Power to the People" "John Lennon" 2009]
- ["Aisumasen (I'm Sorry)" "The Complete Lost Lennon Tapes, Volume 22" 1998]
- ["How?" "Lennon" 1990]
- ["A Hard Day's Night" "Hey Jude / Yesterday" 2000]
- ["Real Life" "The Complete Lost Lennon Tapes, Volume 15" 1998]
- ["Instant Karma! (We All Shine on)" "The Very Best of Legends" 2005]
- ["Oh Yoko! - Acoustic Demo (Mid 1969)" "Imagine: All the Outtakes" 1994]
+ ["Imagine" "Imagine" 1971]
+ ["Sisters, O Sisters" "Some Time in New York City" 1972]
+ ["The Luck of the Irish" "Some Time in New York City" 1973]
+ ["Well (Baby Please Don't Go)" "Live Jam" 1973]
+ ["We're All Water" "Some Time in New York City" 1972]
  ...
 ```
 
-Neat, all posthumous releases in this sample.  I wonder which of
-his albums were released before his death.
+Most of these results are after the break up of the Beatles in 1970. Can we limit the results to only include releases before 1970?
 
 ### Expression Clauses
 
@@ -200,7 +202,7 @@ However, Datomic also allows us to execute arbitrary code as part of
 our queries.  To figure out which tracks were released before John
 Lennon's death, we can use a Java method or Clojure function.
 
-#### What are the titles, album names, and release years of the John Lennon tracks released before or during 1980?
+#### What are the titles, album names, and release years of the John Lennon tracks released before 1970?
 
 **Query:**
 
@@ -215,7 +217,7 @@ Lennon's death, we can use a Java method or Clojure function.
  [?r :release/media ?m]
  [?r :release/name  ?album]
  [?r :release/year  ?year]
- [(<= ?year 1980)]]
+ [(< ?year 1970)]]
 ```
 
 **Query args:**
@@ -229,19 +231,13 @@ db, "John Lennon"
 ```clojure
  ["John & Yoko" "Unfinished Music No. 3: Wedding Album" 1969]
  ["Radio Play" "Unfinished Music No. 2: Life With the Lions" 1969]
- ["New York City" "Some Time in New York City" 1973]
- ["Hard Times Are Over" "Double Fantasy" 1980]
- ["New York City" "Some Time in New York City" 1972]
- ["You Can't Catch Me" "Rock 'n' Roll" 1975]
- ["We're All Water" "Some Time in New York City" 1972]
- ["Whatever Gets You Thru the Night" "Walls and Bridges" 1974]
- ["It's So Hard" "Imagine" 1971]
- ["Gimme Some Truth" "Imagine" 1971]
+ ["No Bed for Beatle John" "Unfinished Music No. 2: Life With the Lions" 1969]
+ ["Two Minutes Silence" "Unfinished Music No. 2: Life With the Lions" 1969]
  ...
 ```
 
-Here we use the `<=` function to filter the results to only the
-John Lennon albums released before or during 1980.
+Here we use the `<` function to filter the results to only the
+John Lennon albums released before 1970.
 
 ### Rules
 
@@ -286,16 +282,11 @@ db, rules, "John Lennon"
 **Sample results:**
 
 ```clojure
- ["Whatever Gets You Thru the Night" "Shaved Fish" 2007]
- ["Bring on the Lucie (Freda People)" "The Complete Lost Lennon Tapes, Volume 9" 1997]
- ["Happy X-Mas (War Is Over)" "Rock Christmas, Volume 5" 1996]
- ["Power to the People" "John Lennon" 2009]
- ["Aisumasen (I'm Sorry)" "The Complete Lost Lennon Tapes, Volume 22" 1998]
- ["How?" "Lennon" 1990]
- ["A Hard Day's Night" "Hey Jude / Yesterday" 2000]
- ["Real Life" "The Complete Lost Lennon Tapes, Volume 15" 1998]
- ["Instant Karma! (We All Shine on)" "The Very Best of Legends" 2005]
- ["Oh Yoko! - Acoustic Demo (Mid 1969)" "Imagine: All the Outtakes" 1994]
+["My Mummy's Dead" "John Lennon/Plastic Ono Band" 1970]
+["The Luck of the Irish" "Some Time in New York City" 1972]
+["Nutopian International Anthem" "Mind Games" 1973]
+["Amsterdam" "Unfinished Music No. 3: Wedding Album" 1969]
+["Happy Xmas (War Is Over)" "Happy Xmas (War Is Over)" 1972]
  ...
 ```
 
@@ -333,20 +324,14 @@ db, rules, "always"
 **Sample results:**
 
 ```clojure
- ["Nevermore (Sleep Dyad 2)" "DJ Food" "Kaleidoscope" 2000]
- ["Nevermore" "AirFare" "Hotel Moscow" 2008]
- ["Nevermore (live)"
-  "The Soundtrack of Our Lives"
-  "VISIONS: 15th Anniversary Live.Special"
-  2006]
- ["Nevermore (Ending)" "Eddie Jobson" "Ultimate Zero Tour: Live" 2010]
- ["Nevermore" "Icarus Witch" "Capture the Magic" 2006]
- ["Nevermore" "Maika Makovski" "Desaparecer" 2011]
- ["Nevermore" "Two Lone Swordsmen" "Wrong Meeting" 2007]
- ["Nevermore" "Midge Ure" "10" 2008]
- ["Nevermore" "Dark Moor" "The Gates of Oblivion" 2002]
- ["Nevermore" "Noël Coward" "Conversation Piece" 2005]
- ...
+["She Always Leaves Me Laughing" "The Turtles" "Turtle Soup" 1969]
+["Theme Three: The Grass Is Always Greener" "Colosseum" "Valentyne Suite" 1969]
+["Always, Always" "Dolly Parton" "Always, Always / No Need to Hurry Home" 1969]
+["Always Coming Back to You" "Scott Walker" "Joanna" 1968]
+["The Best Girls Don't Always Win" "Betty Wright" "My First Time Around" 1968]
+["Always Something There to Remind Me" "Terry Baxter & His Orchestra" "The Best of '70" 1971]
+["You Know I'll Always Love You" "Budgie" "Never Turn Your Back on a Friend" 1973]
+...
 ```
 
 ### Graph walk
@@ -375,23 +360,17 @@ db, rules, ["John Lennon" "Paul McCartney" "George Harrison" "Ringo Starr"]
 **Sample results:**
 
 ```clojure
- ["George Harrison" "Richie Havens"]
- ["John Lennon" "Yoko Ono"]
- ["George Harrison" "Tracy Chapman"]
- ["John Lennon" "Elephant's Memory"]
- ["George Harrison" "The Clancy Brothers"]
- ["George Harrison" "Kris Kristofferson"]
- ["John Lennon" "Elton John"]
- ["Ringo Starr" "Quincy Jones"]
- ["George Harrison" "Chrissie Hynde"]
- ["George Harrison" "Ron Wood"]
- ...
+["John Lennon" "The Plastic Ono Band"]
+["George Harrison" "Ravi Shankar"]
+["John Lennon" "Yoko Ono"]
+["George Harrison" "Bob Dylan"]
+["Paul McCartney" "Linda McCartney"]
 ```
 
 What about collaborators of collaborators?  Let's find Paul
 McCartney's collaboration network to a depth of 2.
 
-#### Who either directly collaborated with Paul McCartney, or collaborated with one of his collaborators?
+#### Who either directly collaborated with George Harrison, or collaborated with one of his collaborators?
 
 **Query:**
 
@@ -404,30 +383,23 @@ McCartney's collaboration network to a depth of 2.
 **Query args:**
 
 ```clojure
-db, rules, "Paul McCartney"
+db, rules, "George Harrison"
 ```
 
 **Sample results:**
 
 ```clojure
- ["Andy Fairweather-Low"]
- ["Peter Tosh"]
- ["The Powerhouse"]
- ["The Blockheads"]
- ["The Count Basie Orchestra"]
- ["Faheem Mazhar"]
- ["Rod Stewart"]
- ["Lee Ritenour"]
- ["Smokey Robinson"]
- ["Savage Garden"]
- ...
+["George Harrison" "Ravi Shankar"]
+["George Harrison" "Ali Akbar Khan"]
+["George Harrison" "Bob Dylan"]
+
 ```
 
 We used graph-walk rules to find the network above, but we could just
 as easily chain queries together, passing the results of one query
 into another query.
 
-#### Who either directly collaborated with Paul McCartney, or collaborated with one of his collaborators?
+#### Who either directly collaborated with Diana Ross, or collaborated with one of her collaborators?
 
 **Query:**
 
@@ -442,7 +414,7 @@ into another query.
 First time:
 
 ```clojure
-db, rules, [["Paul McCartney"]]
+db, rules, [["Diana Ross"]]
 ```
 
 Second time:
@@ -456,38 +428,19 @@ db, rules, resultsOfFirstQuery
 First time:
 
 ```clojure
- ["Wings"]
- ["The Christians"]
- ["Tony Bennett"]
- ["Joe Cocker"]
- ["Lulu"]
- ["Gerry Marsden"]
- ["George Martin"]
- ["Stock Aitken Waterman"]
- ["George Benson"]
- ["Denny Laine"]
- ...
+["Marvin Gaye"]
 ```
 
 Second time:
 
 ```clojure
- ["Andy Fairweather-Low"]
- ["Peter Tosh"]
- ["The Powerhouse"]
- ["The Count Basie Orchestra"]
- ["Faheem Mazhar"]
- ["Rod Stewart"]
- ["Lee Ritenour"]
- ["Smokey Robinson"]
- ["Savage Garden"]
- ["Joe Lovano"]
- ...
+["Diana Ross"]
+["Tammi Terrell"]
 ```
 
-### Who Covered The Who?
+### Who Covered Bill Withers?
 
-#### Which artists have songs that might be covers of The Who (or vice versa)?
+#### Which artists have songs that might be covers of Bill Withers (or vice versa)?
 
 **Query:**
 
@@ -511,23 +464,17 @@ Second time:
 **Query args:**
 
 ```clojure
-db, "The Who"
+db, "Bill Withers"
 ```
 
 **Sample results:**
 
 ```clojure
-["Trúbrot" "Relax"]
-["Pete Townshend" "Sally Simpson"]
-["Arthur Brown's Kingdom Come" "Water"]
-["London Symphony Orchestra" "Go to the Mirror Boy"]
-["Santana" "Welcome"]
-["Pete Townshend" "Overture"]
-["Al Kooper" "Overture"]
-["The Rolling Stones" "The Last Time"]
-["Sandy Denny" "It's a Boy"]
-["Dada" "The Last Time"]
-["Jimmy Van Heusen" "Overture"]
+["Ken Boothe" "Ain't No Sunshine"]
+["Grover Washington, Jr." "Ain't No Sunshine"]
+["Sivuca" "Ain't No Sunshine"]
+["Frederick Knight" "Lean on Me"]
+["Grover Washington, Jr." "Lean on Me"]
  ...
 ```
 
