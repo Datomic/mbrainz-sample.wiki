@@ -11,6 +11,8 @@ assumptions and combined some entities.  In particular:
 
 ## Abstract Release vs. Release vs. Medium
 
+NOTE: abstractRelease data are omitted from the 1968-1973 subset database.
+
 (Adapted from the MusicBrainz [schema docs](http://musicbrainz.org/doc/MusicBrainz_Database/Schema))
 
 An "abstractRelease" is an abstract "album" entity (e.g. "The Wall" by
