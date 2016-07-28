@@ -36,6 +36,7 @@ of the release.
 ## Entities
 
 ### abstractRelease
+NOTE: abstractRelease data are omitted from the 1968-1973 subset database.
 
 <table>
   <thead>
