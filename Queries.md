@@ -75,7 +75,7 @@ of the query, according to the following rules:
 
 * Names starting with (or consisting of only) `$` bind database values
 * Names starting with (or consisting of only) `%` bind rule sets
-* Names starting with `?` bind data literals (e.g. the string "Lupe Fiasco" in the example above).
+* Names starting with `?` bind data literals (e.g. the string "Janis Joplin" in the example above).
 * Any number of data sources can be passed into a query
 
 Now we're ready to start the fun stuff.
