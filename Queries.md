@@ -301,7 +301,7 @@ it refers to the set of example rules in [Appendix][rules] below.
 
 ### Fulltext
 
-Let's find all of the tracks with the word "nevermore" in the title.
+Let's find all of the tracks with the word "always" in the title.
 
 #### What are the titles, artists, album names, and release years of all tracks having the word "always" in their titles?
 
@@ -370,7 +370,7 @@ db, rules, ["John Lennon" "Paul McCartney" "George Harrison" "Ringo Starr"]
 What about collaborators of collaborators?  Let's find Paul
 McCartney's collaboration network to a depth of 2.
 
-#### Who either directly collaborated with George Harrison, or collaborated with one of his collaborators?
+#### Who either directly collaborated with Paul McCartney, or collaborated with one of his collaborators?
 
 **Query:**
 
