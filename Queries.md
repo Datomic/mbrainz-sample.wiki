@@ -24,7 +24,7 @@ import static datomic.Peer.*;
 public class Query {
 
   public static void main(String[] args) {
-    String uri = "datomic:free://localhost:4334/mbrainz";
+    String uri = "datomic:free://localhost:4334/mbrainz-1968-1973";
     Connection conn = connect(uri);
 
     Database db = conn.db();
@@ -49,7 +49,7 @@ or [query it](http://docs.datomic.com/clojure/index.html#datomic.api/q) from Clo
 ```clojure
 (require '[datomic.api :as d])
 
-(def uri "datomic:free://localhost:4334/mbrainz")
+(def uri "datomic:free://localhost:4334/mbrainz-1968-1973")
 (def conn (d/connect uri))
 
 (def db (d/db conn))
