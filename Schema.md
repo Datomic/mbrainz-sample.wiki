@@ -31,7 +31,7 @@ of the release.
 
 ## Relationship Diagram
 
-![Mbrainz Relationships](//github.com/Datomic/mbrainz-sample/raw/master/relationships.png)
+![Mbrainz Relationships](https://github.com/Datomic/mbrainz-sample/raw/master/relationships.png)
 
 ## Entities
 
